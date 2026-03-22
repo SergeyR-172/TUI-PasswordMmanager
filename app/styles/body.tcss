@@ -1,0 +1,24 @@
+Container{
+    
+    padding: 1;
+    background: #0f172a;
+}
+
+Table {
+    width: 1fr;
+    height: 1fr;
+    color: #e2e8f0;
+}
+
+SearchContainer{
+    width: 30;
+    color: #e2e8f0;
+    border: round #475569;
+}
+
+TableContainer{
+    width: 1fr;
+    height: 1fr;
+    border: round #475569;
+}
+
