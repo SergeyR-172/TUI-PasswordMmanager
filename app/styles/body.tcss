@@ -1,5 +1,8 @@
-Container{
-    
+EnterVaultScreen {
+    align: center middle;
+}
+
+Body {
     padding: 1;
     background: #0f172a;
 }
@@ -20,5 +23,35 @@ TableContainer{
     width: 1fr;
     height: 1fr;
     border: round #475569;
+}
+
+
+#dialog{
+    width: 70;
+    height: auto;
+    padding: 1 2;
+    border: round $accent;
+    background: $surface;
+}
+
+#title {
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+Input {
+    width: 1fr;
+    margin: 1 0;
+}
+
+#buttons {
+    height: auto;
+    margin-top: 1;
+    align: center middle;
+    
+}
+
+Button {
+    margin-right: 1;
 }
 

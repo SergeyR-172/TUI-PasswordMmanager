@@ -1,7 +1,10 @@
 from textual.containers import HorizontalGroup, Container
-from textual.widgets import Input, DataTable
+from textual.widgets import Input, DataTable, Header, Footer
 from textual.widget import Widget
+
+from textual.screen import Screen
 from typing import Iterable
+
 
 class Table(DataTable):
     def on_mount(self):
@@ -14,6 +17,7 @@ class Table(DataTable):
 
 class SearchContainer(Container):
     DEFAULT_ID = "search-container"
+
     def compose(self) -> Iterable[Widget]:
         yield Input(placeholder="Enter value here...")
 
@@ -25,3 +29,11 @@ class Body(HorizontalGroup):
     def compose(self) -> Iterable[Widget]:
         yield SearchContainer()
         yield TableContainer()
+
+
+
+class MainScreen(Screen):
+    def compose(self) -> Iterable[Widget]:
+        yield Header()
+        yield Body()
+        yield Footer()
