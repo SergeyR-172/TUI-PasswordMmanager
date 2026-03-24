@@ -26,7 +26,7 @@ class SearchContainer(Container):
 
 class TableContainer(Container):
     def compose(self) -> Iterable[Widget]:
-        yield Table()
+        yield Table(id="table")
 
 class Body(HorizontalGroup):
     def __init__(self, storage: VaultStorage) -> None:
