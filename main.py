@@ -1,37 +1,44 @@
-from typing import Type
-
 from textual.app import App
-from textual.driver import Driver
+
+from app import VaultOpenRequest, VaultStorage
 from app.screens import EnterVaultScreen, MainScreen
 
-from app import VaultStorage, VaultOpenRequest
 
 class VaultStorageApp(App):
-    CSS_PATH = "app/styles/body.tcss"
+    CSS_PATH = "app/styles/main.tcss"
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self.storage = VaultStorage()
 
-    def on_mount(self):
-        self.push_screen(EnterVaultScreen("Open vault"), self.handle_vault_submit)
+    def on_mount(self) -> None:
+        self.push_screen(EnterVaultScreen(self._get_dialog_title()), self.handle_vault_submit)
 
     def handle_vault_submit(self, request: VaultOpenRequest | None) -> None:
         if request is None:
             self.exit()
             return
 
+        vault_exists = request.vault_path.exists()
+
         try:
             self.storage = VaultStorage.open(request)
         except ValueError as error:
             self.push_screen(
-                EnterVaultScreen("Open vault", error_message=str(error)),
+                EnterVaultScreen(self._get_dialog_title(request.vault_path), error_message=str(error)),
                 self.handle_vault_submit,
             )
             return
 
         self.push_screen(MainScreen(self.storage))
-        self.notify("Vault opened", title=str(request.vault_path))
+        self.notify(
+            "Vault created" if not vault_exists else "Vault opened",
+            title=str(request.vault_path),
+        )
+
+    def _get_dialog_title(self, vault_path=None) -> str:
+        path = vault_path or self.storage.vault_path
+        return "Create vault" if not path.exists() else "Open vault"
 
 
 if __name__ == "__main__":

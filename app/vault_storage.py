@@ -107,12 +107,26 @@ class VaultStorage:
         self.entries.append(entry)
         self.save()
 
+    def update_entry(self, index: int, entry: VaultEntry) -> None:
+        self._validate_index(index)
+        self.entries[index] = entry
+        self.save()
+
+    def delete_entry(self, index: int) -> None:
+        self._validate_index(index)
+        del self.entries[index]
+        self.save()
+
     def _create_new_vault(self, password: str) -> None:
         salt = os.urandom(16)
         self._salt = salt
         self._fernet = self._build_fernet(password, salt)
         self.entries = []
         self.save()
+
+    def _validate_index(self, index: int) -> None:
+        if index < 0 or index >= len(self.entries):
+            raise IndexError("Vault entry index is out of range")
 
     @classmethod
     def _build_fernet(cls, password: str, salt: bytes) -> Fernet:

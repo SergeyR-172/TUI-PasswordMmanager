@@ -1,4 +1,4 @@
-EnterVaultScreen {
+EnterVaultScreen, AddEntryScreen {
     align: center middle;
 }
 
@@ -13,20 +13,21 @@ Table {
     color: #e2e8f0;
 }
 
-SearchContainer{
+SearchContainer {
     width: 30;
     color: #e2e8f0;
     border: round #475569;
+    padding: 1;
+    height: auto;
 }
 
-TableContainer{
+TableContainer {
     width: 1fr;
     height: 1fr;
     border: round #475569;
 }
 
-
-#dialog{
+#dialog {
     width: 70;
     height: auto;
     padding: 1 2;
@@ -39,8 +40,28 @@ TableContainer{
     margin-bottom: 1;
 }
 
+#error {
+    color: $error;
+    margin-bottom: 1;
+}
+
+.field-label {
+    margin-top: 1;
+}
+
+.hint {
+    color: #94a3b8;
+    margin-top: 1;
+}
+
 Input {
     width: 1fr;
+    margin: 0 0;
+}
+
+TextArea {
+    width: 1fr;
+    height: 8;
     margin: 1 0;
 }
 
@@ -48,10 +69,10 @@ Input {
     height: auto;
     margin-top: 1;
     align: center middle;
-    
 }
 
 Button {
     margin-right: 1;
+    width: 1fr;
 }
 
