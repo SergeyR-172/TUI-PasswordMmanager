@@ -310,7 +310,7 @@ wheels = [
 [[package]]
 name = "tui-password-manager"
 version = "0.7.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "cryptography" },
     { name = "pydantic-settings" },
