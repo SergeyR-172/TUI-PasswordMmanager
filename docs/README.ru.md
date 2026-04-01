@@ -7,6 +7,8 @@
 
 Локальный менеджер паролей с интерфейсом Textual TUI и CLI-командами.
 
+![Timeline-1](https://github.com/user-attachments/assets/31c7f412-fd20-41fc-bc05-02ca933945cc)
+
 ## Возможности
 
 - Зашифрованное хранилище паролей

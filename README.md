@@ -7,6 +7,8 @@
 
 Local password manager with Textual TUI and CLI commands.
 
+![Timeline-1](https://github.com/user-attachments/assets/31c7f412-fd20-41fc-bc05-02ca933945cc)
+
 ## Features
 
 - Encrypted password vault
